@@ -6,6 +6,9 @@ import { useLang } from "./LanguageContext";
 import ThemeToggle from "./ThemeToggle";
 import { localizedPath } from "../lib/site";
 
+const CITY = "San Francisco";
+const TIME_ZONE = "America/Los_Angeles";
+
 const SOCIAL_LINKS = [
   { label: "IN", name: "LinkedIn", href: "https://www.linkedin.com/in/farukaltinok" },
   { label: "IG", name: "Instagram", href: "https://www.instagram.com/farukaltiinok/" },
@@ -14,7 +17,7 @@ const SOCIAL_LINKS = [
 function formatTime(d: Date, city: string, lang: string) {
   if (lang === "de") {
     const parts = new Intl.DateTimeFormat("de-DE", {
-      timeZone: "Europe/Berlin",
+      timeZone: TIME_ZONE,
       hour: "2-digit",
       minute: "2-digit",
       second: "2-digit",
@@ -26,7 +29,7 @@ function formatTime(d: Date, city: string, lang: string) {
   }
 
   const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Europe/Berlin",
+    timeZone: TIME_ZONE,
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",
@@ -46,8 +49,7 @@ export default function Footer() {
     return () => clearInterval(id);
   }, []);
 
-  const city = lang === "de" ? "Köln" : "Cologne";
-  const stamp = useMemo(() => formatTime(now, city, lang), [now, city, lang]);
+  const stamp = useMemo(() => formatTime(now, CITY, lang), [now, lang]);
 
   return (
     <footer className="site-footer" aria-label="Footer">
